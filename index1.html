@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TravelNest Prototype</title>
+<style>
+  :root{--bg:#e3ebe8;--ink:#10302e;--muted:#5b716f;--line:#d3dedb;--accent:#0f766e;--accent-ink:#fff;--card:#fff;--sos:#d92d20;--soft:#e6f2f0}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);
+    font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+  button{font:inherit;cursor:pointer}
+  button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .phone{width:100%;max-width:390px;height:min(780px,100vh);background:#f7faf9;display:flex;flex-direction:column;
+    border-radius:28px;overflow:hidden;box-shadow:0 12px 40px rgba(16,48,46,.25)}
+  @media(max-width:430px){.phone{border-radius:0;height:100vh;max-width:none}}
+  .top{padding:18px 20px 12px;background:var(--accent);color:var(--accent-ink)}
+  .top h1{margin:0;font-size:1.3rem}
+  .top p{margin:2px 0 0;font-size:.85rem;opacity:.9}
+  main{flex:1;overflow-y:auto;padding:18px 20px}
+  .screen{display:none}.screen.on{display:block}
+  h2{margin:0 0 12px;font-size:1.1rem}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  .card h3{margin:0 0 2px;font-size:1.02rem}
+  .muted{color:var(--muted);font-size:.9rem}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .btn{display:block;width:100%;padding:13px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600}
+  .btn.small{width:auto;padding:8px 14px;font-size:.9rem}
+  .btn.alt{background:var(--soft);color:var(--accent)}
+  .free{display:inline-block;margin:8px 0;padding:3px 10px;border-radius:6px;background:var(--soft);color:var(--accent);font-size:.82rem;font-weight:600}
+  .field{margin:12px 0}
+  .field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+  .field input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+  .stepper{display:flex;align-items:center;gap:14px}
+  .stepper button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.2rem}
+  .total{font-size:1.25rem;font-weight:700}
+  .map{border-radius:12px;background:var(--soft);border:1px solid var(--line);margin-bottom:12px;display:block;width:100%}
+  .sos{width:128px;height:128px;border-radius:50%;border:0;background:var(--sos);color:#fff;font-size:1.6rem;font-weight:700;
+    display:block;margin:14px auto;box-shadow:0 0 0 10px rgba(217,45,32,.15)}
+  .alert{display:none;background:#fdecea;border:1px solid #f4b6b0;color:#7a1b13;padding:12px;border-radius:10px;margin-bottom:12px;font-size:.92rem}
+  .alert.on{display:block}
+  nav{display:flex;border-top:1px solid var(--line);background:#fff}
+  nav button{flex:1;padding:12px 4px;border:0;background:none;color:var(--muted);font-size:.85rem}
+  nav button.on{color:var(--accent);font-weight:700;box-shadow:inset 0 3px 0 var(--accent)}
+  .note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px}
+  .hero{padding:6px 0 18px}
+  .hero h2{font-size:1.7rem;line-height:1.2;margin:0 0 10px}
+  .hero p{margin:0 0 16px;color:var(--muted)}
+  .feat{display:flex;gap:12px;align-items:flex-start}
+  .feat b{display:block}
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .cats button{padding:14px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top"><h1>TravelNest</h1><p>Niche trips · Direct bookings · Safe journeys</p></div>
+  <main>
+
+    <section class="screen on" id="s-home" aria-label="Home">
+      <div class="hero">
+        <h2>Book small tour operators directly.</h2>
+        <p>Niche trips, simple payment and a safety button, with no agent fee in between.</p>
+        <button class="btn" id="start">Start exploring</button>
+      </div>
+      <h2>Pick a trip type</h2>
+      <div class="cats">
+        <button data-cat="Eco-tourism">Eco-tourism</button>
+        <button data-cat="Wellness retreat">Wellness retreat</button>
+        <button data-cat="Food tour">Food tour</button>
+        <button data-cat="Dark-sky tour">Dark-sky tour</button>
+      </div>
+      <h2>Why TravelNest</h2>
+      <div class="card feat"><div><b>Direct booking</b><span class="muted">You book the operator, so there is no agent commission.</span></div></div>
+      <div class="card feat"><div><b>Easy payment and refunds</b><span class="muted">Pay on your phone, with free cancellation on every package.</span></div></div>
+      <div class="card feat"><div><b>Safer journeys</b><span class="muted">Verified drivers, live trip tracking and a one-tap SOS button.</span></div></div>
+    </section>
+
+    <section class="screen" id="s-explore" aria-label="Explore packages">
+      <h2>1. Browse niche packages</h2>
+      <div class="chips" id="chips"></div>
+      <div id="list"></div>
+      <p class="note">Prototype with sample data. No real payments.</p>
+    </section>
+
+    <section class="screen" id="s-book" aria-label="Book and pay">
+      <h2>2. Book and pay</h2>
+      <div id="bookForm">
+        <div class="card">
+          <h3 id="bName"></h3>
+          <div class="muted" id="bOp"></div>
+          <span class="free">Free cancellation up to 48 hours before</span>
+          <div class="muted" id="bPrice"></div>
+        </div>
+        <div class="field"><label for="date">Travel date</label><input type="date" id="date"></div>
+        <div class="field"><label>Travellers</label>
+          <div class="stepper"><button id="minus" aria-label="Fewer travellers">−</button><strong id="count">2</strong><button id="plus" aria-label="More travellers">+</button></div>
+        </div>
+        <div class="row card"><span>Total (direct, no agent fee)</span><span class="total" id="total"></span></div>
+        <button class="btn" id="pay">Pay now</button>
+      </div>
+      <div id="done" style="display:none">
+        <div class="card"><h3>Booking confirmed</h3>
+          <p class="muted" id="doneText"></p>
+          <p class="muted">Paid directly to the operator. A refund is available under the free cancellation policy.</p></div>
+        <button class="btn" id="toSafety">Open trip safety</button>
+        <button class="btn alt" id="again" style="margin-top:8px">Book another trip</button>
+      </div>
+    </section>
+
+    <section class="screen" id="s-safety" aria-label="Trip safety">
+      <h2>3. Trip safety</h2>
+      <svg class="map" viewBox="0 0 340 150" role="img" aria-label="Sample live trip map">
+        <path d="M20 120 C80 40 140 130 200 70 S300 40 320 30" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="8 6"/>
+        <circle cx="200" cy="70" r="9" fill="#d92d20"/><circle cx="200" cy="70" r="16" fill="none" stroke="#d92d20" stroke-opacity=".35" stroke-width="3"/>
+        <text x="20" y="140" font-size="12" fill="#5b716f">Start</text><text x="290" y="22" font-size="12" fill="#5b716f">Stop</text>
+        <text x="214" y="66" font-size="12" fill="#10302e">Bus is here</text>
+      </svg>
+      <div class="card row"><div><strong>Ravi K.</strong><div class="muted">Verified driver · ID checked · trained</div></div><span class="free">Verified</span></div>
+      <div class="alert" id="alert" role="status"><strong>SOS sent.</strong> Your live location was shared with your family contact and the operator.</div>
+      <button class="sos" id="sos" aria-label="Send SOS">SOS</button>
+      <button class="btn alt" id="share">Share live location</button>
+      <p class="note" id="shareNote">One tap on SOS alerts your family and the operator.</p>
+    </section>
+
+  </main>
+  <nav aria-label="Main">
+    <button data-go="home" class="on">Home</button>
+    <button data-go="explore">Explore</button>
+    <button data-go="book">Book</button>
+    <button data-go="safety">Safety</button>
+  </nav>
+</div>
+
+<script>
+  var pkgs=[
+    {n:"Nagarhole eco trek",t:"Eco-tourism",p:3200,op:"SRR Tours & Travels, Mysuru"},
+    {n:"Coorg wellness retreat",t:"Wellness retreat",p:5400,op:"SRR Tours & Travels, Mysuru"},
+    {n:"Mysuru street food trail",t:"Food tour",p:1200,op:"SRR Tours & Travels, Mysuru"},
+    {n:"Dark-sky camping night",t:"Dark-sky tour",p:4100,op:"SRR Tours & Travels, Mysuru"}
+  ];
+  var types=["All"].concat(pkgs.map(function(x){return x.t}));
+  var cur=pkgs[0], filter="All", count=2;
+  var $=function(id){return document.getElementById(id)};
+
+  function go(name){
+    ["home","explore","book","safety"].forEach(function(s){
+      $("s-"+s).classList.toggle("on",s===name);
+    });
+    document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.go===name)});
+    document.querySelector("main").scrollTop=0;
+  }
+  function renderChips(){
+    $("chips").innerHTML="";
+    types.forEach(function(t){
+      var b=document.createElement("button");b.className="chip"+(t===filter?" on":"");b.textContent=t;
+      b.onclick=function(){filter=t;renderChips();renderList()};$("chips").appendChild(b);
+    });
+  }
+  function renderList(){
+    $("list").innerHTML="";
+    pkgs.filter(function(x){return filter==="All"||x.t===filter}).forEach(function(x){
+      var d=document.createElement("div");d.className="card";
+      d.innerHTML='<h3></h3><div class="muted"></div><div class="row" style="margin-top:12px"><strong></strong><button class="btn small">View package</button></div>';
+      d.querySelector("h3").textContent=x.n;
+      d.querySelector(".muted").textContent=x.t+" · "+x.op;
+      d.querySelector("strong").textContent="₹"+x.p.toLocaleString("en-IN")+" per person";
+      d.querySelector("button").onclick=function(){cur=x;openBook()};
+      $("list").appendChild(d);
+    });
+  }
+  function updateTotal(){
+    $("count").textContent=count;
+    $("total").textContent="₹"+(cur.p*count).toLocaleString("en-IN");
+  }
+  function openBook(){
+    $("bName").textContent=cur.n;$("bOp").textContent=cur.op;
+    $("bPrice").textContent="₹"+cur.p.toLocaleString("en-IN")+" per person (sample price)";
+    $("bookForm").style.display="block";$("done").style.display="none";
+    updateTotal();go("book");
+  }
+  document.querySelectorAll("nav button").forEach(function(b){
+    b.onclick=function(){b.dataset.go==="book"?openBook():go(b.dataset.go)};
+  });
+  $("minus").onclick=function(){if(count>1){count--;updateTotal()}};
+  $("plus").onclick=function(){if(count<20){count++;updateTotal()}};
+  $("pay").onclick=function(){
+    var d=$("date").value||"your chosen date";
+    $("doneText").textContent=cur.n+" for "+count+" traveller"+(count>1?"s":"")+" on "+d+". Total "+$("total").textContent+".";
+    $("bookForm").style.display="none";$("done").style.display="block";
+  };
+  $("again").onclick=function(){go("explore")};
+  $("start").onclick=function(){filter="All";renderChips();renderList();go("explore")};
+  document.querySelectorAll("[data-cat]").forEach(function(b){
+    b.onclick=function(){filter=b.dataset.cat;renderChips();renderList();go("explore")};
+  });
+  $("toSafety").onclick=function(){go("safety")};
+  $("sos").onclick=function(){$("alert").classList.add("on")};
+  $("share").onclick=function(){$("shareNote").textContent="Live location link shared with your family contact (demo)."};
+
+  renderChips();renderList();updateTotal();
+</script>
+</body>
+</html>
